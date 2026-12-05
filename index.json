@@ -63,7 +63,23 @@
       "updatedAt": "2026-11-20T05:58:55.671Z",
       "certSha256": "4388a852f433f14f3054d215e6b2a8b4978a167db7c384b3e7bfb244a1bc45fb",
       "commit": "eecc0fe020037eb71df24ccaca3a8148fb766440"
+    },
+    {
+      "id": "gist",
+      "name": "Gist",
+      "packageName": "com.personal.gist",
+      "description": "News in 60 words, grouped by story across outlets. No ads or account; runs on your phone.",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/gist-v1/gist-1.0.apk",
+      "sha256": "a6be2a20c70ff36173ec3c04f4b9cc659dc8bd29b057a0e32eca18d0aa0f66ef",
+      "size": 2210302,
+      "iconUrl": "icons/gist.png",
+      "changelog": "First release: 60-word Shorts, Headlines by story, Full coverage, reader, alerts",
+      "updatedAt": "2026-12-05T05:16:53.747Z",
+      "certSha256": "c56f368ef4dd7a9406085f2927a9ee5c12420c417ad22772cf913b9f7033fc7a",
+      "commit": null
     }
   ],
-  "updated": "2026-11-20T20:28:03.999Z"
+  "updated": "2026-12-05T05:16:53.747Z"
 }
