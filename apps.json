@@ -57,6 +57,19 @@
         "code": "\"versionCode\": (\\d+)",
         "name": "\"version\": \"([^\"]+)\""
       }
+    },
+    {
+      "id": "gist",
+      "name": "Gist",
+      "description": "News in 60 words, grouped by story across outlets. No ads or account; runs on your phone.",
+      "dir": "../gist",
+      "build": "bash build-apk.sh",
+      "apk": "dist/gist.apk",
+      "version": {
+        "file": "app/build.gradle.kts",
+        "code": "versionCode = (\\d+)",
+        "name": "versionName = \"([^\"]+)\""
+      }
     }
   ]
 }
