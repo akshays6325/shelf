@@ -21,16 +21,16 @@
       "name": "CleanTube",
       "packageName": "com.personal.cleantube",
       "description": "Native YouTube client with no Shorts and no ads. Background play, picture-in-picture, SponsorBlock, downloads and captions.",
-      "versionCode": 21,
-      "versionName": "1.20",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/cleantube-v21/cleantube-1.20.apk",
-      "sha256": "3778a4edd5541bc190105c71e66c01452f11399c16ab714e85dfd57a5f131e44",
-      "size": 12446061,
+      "versionCode": 22,
+      "versionName": "1.21",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/cleantube-v22/cleantube-1.21.apk",
+      "sha256": "339406b78599076742b742dd6bc0e59514419c1abd7160648c994e59faf3c9e8",
+      "size": 12446173,
       "iconUrl": "icons/cleantube.png",
-      "changelog": "Updated YouTube engine (NewPipeExtractor 0.27.1); videos that can't play now say why; new Skip silence option in the player menu",
-      "updatedAt": "2026-12-08T14:33:34.288Z",
+      "changelog": "Age-restricted videos now say so, instead of a wrong 'may have been removed' message",
+      "updatedAt": "2026-12-08T15:04:23.076Z",
       "certSha256": "311e183e8289236c8c0253b19838f4ecd11a8c5b5b76dc330d9b821d0c3cfde7",
-      "commit": "3fce1e2af269924bcd28f854658a218c115f901d"
+      "commit": "2a6856e006c5376a64f6203aefb46691b9a3ca56"
     },
     {
       "id": "insta-no-reels",
@@ -81,5 +81,5 @@
       "commit": null
     }
   ],
-  "updated": "2026-12-08T14:33:34.288Z"
+  "updated": "2026-12-08T15:04:23.076Z"
 }
