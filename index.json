@@ -37,14 +37,14 @@
       "name": "Insta",
       "packageName": "com.personal.instanoreels",
       "description": "Instagram without Reels. Feed, stories and messages, with every Reel link and tab removed.",
-      "versionCode": 4,
-      "versionName": "2.1",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/insta-no-reels-v4/insta-no-reels-2.1.apk",
-      "sha256": "d5f35ee16ccff254cd7a8fd0ff98bb7e7e8ce723038608322b5545fdb3c3039a",
+      "versionCode": 5,
+      "versionName": "2.2",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/insta-no-reels-v5/insta-no-reels-2.2.apk",
+      "sha256": "27289b207396aac8fc35b6a3f99d13d31e301a9e378660a0be6c3d7345cc275c",
       "size": 54154,
       "iconUrl": "icons/insta-no-reels.png",
-      "changelog": "Home feed loads ahead so scrolling no longer hits a blank spinner; Profile tab fixed; stray banner × removed",
-      "updatedAt": "2026-12-12T21:47:34.973Z",
+      "changelog": "Feels like an app: each tab keeps its place, instant tab switching, Back works per tab, top-bar heart/messages open their tab",
+      "updatedAt": "2026-12-13T00:04:57.773Z",
       "certSha256": "ac96fde05c01a315f25b051efbcf6415dc49468d2a681d26e9ce833857e05750",
       "commit": "9250852dde267b076cf10c84e68d9c82c6b4cb69"
     },
@@ -81,5 +81,5 @@
       "commit": null
     }
   ],
-  "updated": "2026-12-12T21:47:34.973Z"
+  "updated": "2026-12-13T00:04:57.773Z"
 }
