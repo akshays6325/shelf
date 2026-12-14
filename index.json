@@ -21,16 +21,16 @@
       "name": "CleanTube",
       "packageName": "com.personal.cleantube",
       "description": "Native YouTube client with no Shorts and no ads. Background play, picture-in-picture, SponsorBlock, downloads and captions.",
-      "versionCode": 23,
-      "versionName": "1.22",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/cleantube-v23/cleantube-1.22.apk",
-      "sha256": "aeb65c2592558c9d44ea7272f6ca24f1c143cce9a935a4959ef864b650361ff3",
-      "size": 12454105,
+      "versionCode": 24,
+      "versionName": "1.23",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/cleantube-v24/cleantube-1.23.apk",
+      "sha256": "228c53fee13c7bd1581dd5ef353aa83010a013aaaff239b09e68a9f04735b0ed",
+      "size": 12463153,
       "iconUrl": "icons/cleantube.png",
-      "changelog": "Seek bar drag fixed; hold for 2x; pinch to zoom in fullscreen; next/previous in the notification; autoplay never repeats; Wi-Fi quality setting; sleep timer in the player menu",
-      "updatedAt": "2026-12-12T20:26:00.854Z",
+      "changelog": "Import Watch later and playlists from Google Takeout; Remove watched in playlists",
+      "updatedAt": "2026-12-14T15:23:28.603Z",
       "certSha256": "311e183e8289236c8c0253b19838f4ecd11a8c5b5b76dc330d9b821d0c3cfde7",
-      "commit": "e96f0014af977fa2a24d40184e1da9d1fb937c90"
+      "commit": "dc57a50533c5da166538267bbd80a21d9dc67c82"
     },
     {
       "id": "insta-no-reels",
@@ -81,5 +81,5 @@
       "commit": null
     }
   ],
-  "updated": "2026-12-13T00:04:57.773Z"
+  "updated": "2026-12-14T15:23:28.603Z"
 }
