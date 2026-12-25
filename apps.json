@@ -70,6 +70,19 @@
         "code": "versionCode = (\\d+)",
         "name": "versionName = \"([^\"]+)\""
       }
+    },
+    {
+      "id": "topset",
+      "name": "Topset",
+      "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, no account.",
+      "dir": "../topset",
+      "build": "bash build-apk.sh",
+      "apk": "dist/topset.apk",
+      "version": {
+        "file": "app/build.gradle.kts",
+        "code": "versionCode = (\\d+)",
+        "name": "versionName = \"([^\"]+)\""
+      }
     }
   ]
 }
