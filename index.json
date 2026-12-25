@@ -85,17 +85,17 @@
       "name": "Topset",
       "packageName": "com.personal.topset",
       "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, with an optional account to save your workouts.",
-      "versionCode": 4,
-      "versionName": "1.3",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v4/topset-1.3.apk",
-      "sha256": "bd8f03b4b83e8ecaa4c78997c35f79bca9154b28077510ebcfefebf93e900f2d",
-      "size": 2020921,
+      "versionCode": 5,
+      "versionName": "1.4",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v5/topset-1.4.apk",
+      "sha256": "e82d974e876926dcaf3923ae6ff51aeb6b2a774952a0477f3be1d14bc2c17666",
+      "size": 2206823,
       "iconUrl": "icons/topset.png",
-      "changelog": "New look: a 3D body shows what each body part trains, bigger log buttons within thumb reach, a Best yet tag on your record set, recent exercises first, and your week at a glance in History",
-      "updatedAt": "2026-12-25T22:36:47.622Z",
+      "changelog": "New Health tab: recovery, sleep and strain rings from your Fitbit through Health Connect. Your groups are now at the top of Today",
+      "updatedAt": "2026-12-25T23:36:55.607Z",
       "certSha256": "b2ac186147c6158d0aff79045eaff2162c6df082d46f7ea706976acb0c0d9876",
       "commit": null
     }
   ],
-  "updated": "2026-12-25T22:36:47.622Z"
+  "updated": "2026-12-25T23:36:55.607Z"
 }
