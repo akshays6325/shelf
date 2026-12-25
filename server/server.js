@@ -15,6 +15,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { createClient } = require('@libsql/client');
+const topset = require('./topset.js');
 
 const PORT = Number(process.env.PORT || 5191);
 const CLIENT_IDS = (process.env.GOOGLE_CLIENT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -57,6 +58,7 @@ async function migrate() {
        updated_at INTEGER NOT NULL,
        UNIQUE (app_id, user_id))`,
     'CREATE INDEX IF NOT EXISTS reviews_app ON reviews (app_id, updated_at DESC)',
+    ...topset.TABLES,
   ], 'write');
 }
 
@@ -101,13 +103,14 @@ const now = () => Date.now();
 
 function send(res, status, body) {
   const json = JSON.stringify(body);
-  res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+  // 413 leaves part of the upload unread, so that connection can't be reused.
+  res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(status === 413 && { Connection: 'close' }) });
   res.end(json);
 }
 
-async function readJson(req) {
+async function readJson(req, max = 64 * 1024) {
   let size = 0; const chunks = [];
-  for await (const c of req) { size += c.length; if (size > 64 * 1024) throw httpError(413, 'Too large'); chunks.push(c); }
+  for await (const c of req) { size += c.length; if (size > max) throw httpError(413, 'Too large'); chunks.push(c); }
   if (!chunks.length) return {};
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw httpError(400, 'Invalid JSON'); }
 }
@@ -191,7 +194,7 @@ async function summary(appId) {
 
 // ---- routes ----------------------------------------------------------------------
 const routes = [];
-const route = (method, pattern, fn) => routes.push({ method, re: new RegExp(`^${pattern}$`), fn });
+const route = (method, pattern, fn, maxBody) => routes.push({ method, re: new RegExp(`^${pattern}$`), fn, maxBody });
 
 route('GET', '/healthz', async () => ({ ok: true }));
 route('GET', '/api/config', async () => ({ devLogin: DEV_LOGIN, googleSignIn: CLIENT_IDS.length > 0 }));
@@ -300,6 +303,8 @@ route('POST', '/api/admin/reviews/(\\d+)/reply', async (req, m, body) => {
   return { ok: true };
 });
 
+topset.register({ route, db, q, httpError, rateLimit, sha256 });
+
 // ---- server ----------------------------------------------------------------------
 const server = http.createServer(async (req, res) => {
   try {
@@ -307,7 +312,7 @@ const server = http.createServer(async (req, res) => {
     for (const r of routes) {
       const m = r.method === req.method && pathname.match(r.re);
       if (!m) continue;
-      const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req) : {};
+      const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req, r.maxBody) : {};
       return send(res, 200, await r.fn(req, m, body));
     }
     send(res, 404, { error: 'Not found' });
@@ -320,4 +325,5 @@ const server = http.createServer(async (req, res) => {
 migrate().then(() => {
   server.listen(PORT, () => console.log(`Shelf reviews on http://localhost:${PORT}${DEV_LOGIN ? ' (dev sign-in enabled)' : ''}`));
   setInterval(() => q('DELETE FROM sessions WHERE expires_at < ?', [now()]).catch(() => {}), 6 * 3600e3).unref();
+  setInterval(() => q('DELETE FROM topset_sessions WHERE expires_at < ?', [now()]).catch(() => {}), 6 * 3600e3).unref();
 }).catch((e) => { console.error('Database setup failed:', e); process.exit(1); });

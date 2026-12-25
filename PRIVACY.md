@@ -17,4 +17,9 @@ shared or used for ads.
 **Deleting it:** Shelf → profile → *Delete account* removes your profile and all your reviews
 immediately. You can also sign out at any time.
 
+**Topset accounts (optional):** if you create an account in Topset, the same server stores your email
+address, a scrambled (hashed) password and a copy of your workouts. Other users can't see any of it. The
+developer runs the server, so could technically read the email and workouts, but not the password. Topset
+→ Account → *Delete account* removes it all immediately.
+
 **Contact:** akshays6325@gmail.com

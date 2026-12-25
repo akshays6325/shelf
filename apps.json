@@ -74,7 +74,7 @@
     {
       "id": "topset",
       "name": "Topset",
-      "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, no account.",
+      "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, with an optional account to save your workouts.",
       "dir": "../topset",
       "build": "bash build-apk.sh",
       "apk": "dist/topset.apk",
