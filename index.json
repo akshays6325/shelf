@@ -85,17 +85,17 @@
       "name": "Topset",
       "packageName": "com.personal.topset",
       "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, with an optional account to save your workouts.",
-      "versionCode": 3,
-      "versionName": "1.2",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v3/topset-1.2.apk",
-      "sha256": "96eb4ec4cdccd0c55d96c6ce4c0a01da3f126c662cc457b92e5c3dd704123b05",
-      "size": 1643635,
+      "versionCode": 4,
+      "versionName": "1.3",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v4/topset-1.3.apk",
+      "sha256": "bd8f03b4b83e8ecaa4c78997c35f79bca9154b28077510ebcfefebf93e900f2d",
+      "size": 2020921,
       "iconUrl": "icons/topset.png",
-      "changelog": "Pick a body part, then an exercise, sorted by area like upper, middle and lower back. 57 more exercises, a simpler logging screen, and an optional account that saves your workouts.",
-      "updatedAt": "2026-12-25T22:02:05.115Z",
+      "changelog": "New look: a 3D body shows what each body part trains, bigger log buttons within thumb reach, a Best yet tag on your record set, recent exercises first, and your week at a glance in History",
+      "updatedAt": "2026-12-25T22:36:47.622Z",
       "certSha256": "b2ac186147c6158d0aff79045eaff2162c6df082d46f7ea706976acb0c0d9876",
       "commit": null
     }
   ],
-  "updated": "2026-12-25T22:02:05.115Z"
+  "updated": "2026-12-25T22:36:47.622Z"
 }
