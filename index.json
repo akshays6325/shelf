@@ -85,17 +85,17 @@
       "name": "Topset",
       "packageName": "com.personal.topset",
       "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, no account.",
-      "versionCode": 1,
-      "versionName": "1.0",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v1/topset-1.0.apk",
-      "sha256": "f528ab6202fbff5d4f410f7324c5c03e388a4c6258602055cc97da5e8f9bc56e",
-      "size": 1472613,
+      "versionCode": 2,
+      "versionName": "1.1",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v2/topset-1.1.apk",
+      "sha256": "c4b160b1e2eb3e3bb659a7dc249010117a768eb8e5d88b8507746b32493b46c1",
+      "size": 1525597,
       "iconUrl": "icons/topset.png",
-      "changelog": "First release: log pounds and reps, group exercises into workouts, and see your progress on a graph.",
-      "updatedAt": "2026-12-25T17:04:55.317Z",
+      "changelog": "Log sets by voice: tap the microphone and say \"135 for 8\", or \"bench press 135 for 8\" from a workout. Undo if it mishears.",
+      "updatedAt": "2026-12-25T21:21:29.857Z",
       "certSha256": "b2ac186147c6158d0aff79045eaff2162c6df082d46f7ea706976acb0c0d9876",
       "commit": null
     }
   ],
-  "updated": "2026-12-25T17:04:55.317Z"
+  "updated": "2026-12-25T21:21:29.857Z"
 }
