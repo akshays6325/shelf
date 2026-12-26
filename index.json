@@ -85,17 +85,17 @@
       "name": "Topset",
       "packageName": "com.personal.topset",
       "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, with an optional account to save your workouts.",
-      "versionCode": 6,
-      "versionName": "1.5",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v6/topset-1.5.apk",
-      "sha256": "3ff8e8eb48957c07063af910ec5986f1b4f0326a97a7faf309af27fa3f2f172e",
-      "size": 2223247,
+      "versionCode": 7,
+      "versionName": "1.6",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v7/topset-1.6.apk",
+      "sha256": "aa0c8eff588a304d65c868f978533f554afa8e2501a735e2e57f2f983485e519",
+      "size": 2625811,
       "iconUrl": "icons/topset.png",
-      "changelog": "Health: see exactly what Google Health is sharing, opens on your latest night, and one missing reading no longer hides the rest",
-      "updatedAt": "2026-12-26T13:52:54.450Z",
+      "changelog": "Sign in with Google: one tap to create your account or sign in and keep your workouts saved",
+      "updatedAt": "2026-12-26T14:15:02.258Z",
       "certSha256": "b2ac186147c6158d0aff79045eaff2162c6df082d46f7ea706976acb0c0d9876",
       "commit": null
     }
   ],
-  "updated": "2026-12-26T13:52:54.450Z"
+  "updated": "2026-12-26T14:15:02.258Z"
 }
