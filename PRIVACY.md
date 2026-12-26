@@ -18,7 +18,8 @@ shared or used for ads.
 immediately. You can also sign out at any time.
 
 **Topset accounts (optional):** if you create an account in Topset, the same server stores your email
-address, a scrambled (hashed) password and a copy of your workouts. Other users can't see any of it. The
+address, a scrambled (hashed) password or, if you sign in with Google, your Google account ID, and a copy of
+your workouts. Your Google name and photo are not stored for Topset. Other users can't see any of it. The
 developer runs the server, so could technically read the email and workouts, but not the password. Topset
 → Account → *Delete account* removes it all immediately.
 

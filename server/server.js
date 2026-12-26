@@ -60,6 +60,7 @@ async function migrate() {
     'CREATE INDEX IF NOT EXISTS reviews_app ON reviews (app_id, updated_at DESC)',
     ...topset.TABLES,
   ], 'write');
+  await topset.migrate({ db, q });
 }
 
 // ---- Google ID token verification (RS256 against Google's published keys) ---------
@@ -97,7 +98,8 @@ async function verifyGoogleIdToken(idToken) {
 }
 
 // ---- helpers ---------------------------------------------------------------------
-function httpError(status, message) { return Object.assign(new Error(message), { status }); }
+/** `extra` is sent along with the message, for errors the app has to act on. */
+function httpError(status, message, extra) { return Object.assign(new Error(message), { status, extra }); }
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const now = () => Date.now();
 
@@ -303,7 +305,7 @@ route('POST', '/api/admin/reviews/(\\d+)/reply', async (req, m, body) => {
   return { ok: true };
 });
 
-topset.register({ route, db, q, httpError, rateLimit, sha256 });
+topset.register({ route, db, q, httpError, rateLimit, sha256, verifyGoogleIdToken });
 
 // ---- server ----------------------------------------------------------------------
 const server = http.createServer(async (req, res) => {
@@ -318,7 +320,7 @@ const server = http.createServer(async (req, res) => {
     send(res, 404, { error: 'Not found' });
   } catch (e) {
     if (!e.status) console.error(e);
-    send(res, e.status || 500, { error: e.status ? e.message : 'Something went wrong' });
+    send(res, e.status || 500, { error: e.status ? e.message : 'Something went wrong', ...e.extra });
   }
 });
 

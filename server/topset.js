@@ -1,4 +1,4 @@
-// Topset accounts: email and password sign-in, plus one saved copy of each person's workout log.
+// Topset accounts: Google or email and password sign-in, plus one saved copy of each person's workout log.
 // The log is an opaque string (the app gzips it); `rev` stops two phones overwriting each other.
 //
 // Env (optional; without them the app hides "Forgot password"):
@@ -12,13 +12,14 @@ const SESSION_DAYS = 365;
 const CODE_MS = 15 * 60e3;
 const CODE_TRIES = 5;
 const MAX_DATA = 4 * 1024 * 1024;
+const USE_GOOGLE = 'That account uses Google. Tap Continue with Google.';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const TABLES = [
   `CREATE TABLE IF NOT EXISTS topset_users (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
      email TEXT UNIQUE NOT NULL,
-     password TEXT NOT NULL,
+     password TEXT NOT NULL,   -- '' when the account only signs in with Google
      created_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS topset_sessions (
      token_hash TEXT PRIMARY KEY,
@@ -37,7 +38,14 @@ const TABLES = [
      updated_at INTEGER NOT NULL)`,
 ];
 
-function register({ route, db, q, httpError, rateLimit, sha256 }) {
+/** Changes to tables that already exist. Safe to run on every start. */
+async function migrate({ db, q }) {
+  const columns = await q("SELECT name FROM pragma_table_info('topset_users')");
+  if (!columns.some((c) => c.name === 'google_sub')) await db.execute('ALTER TABLE topset_users ADD COLUMN google_sub TEXT');
+  await db.execute('CREATE UNIQUE INDEX IF NOT EXISTS topset_users_google ON topset_users (google_sub)');
+}
+
+function register({ route, db, q, httpError, rateLimit, sha256, verifyGoogleIdToken }) {
   const { MAIL_SCRIPT_URL = '', MAIL_SCRIPT_SECRET = '' } = process.env;
   const canMail = !!(MAIL_SCRIPT_URL && MAIL_SCRIPT_SECRET);
 
@@ -63,11 +71,11 @@ function register({ route, db, q, httpError, rateLimit, sha256 }) {
     if (pw.length > 200) throw httpError(400, 'That password is too long.');
     return pw;
   }
-  async function startSession(user) {
+  async function startSession(user, google = false) {
     const token = crypto.randomBytes(32).toString('base64url');
     await q('INSERT INTO topset_sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)',
       [sha256(token), user.id, Date.now() + SESSION_DAYS * 864e5]);
-    return { token, email: user.email };
+    return { token, email: user.email, google };
   }
   const bearer = (req) => (req.headers.authorization || '').match(/^Bearer (\S+)$/)?.[1] || '';
   async function requireUser(req) {
@@ -87,8 +95,8 @@ function register({ route, db, q, httpError, rateLimit, sha256 }) {
       sql: 'INSERT INTO topset_users (email, password, created_at) VALUES (?, ?, ?) ON CONFLICT (email) DO NOTHING',
       args: [email, password, Date.now()],
     });
-    if (!r.rowsAffected) throw httpError(409, 'That email already has an account. Sign in instead.');
     const [u] = await q('SELECT * FROM topset_users WHERE email = ?', [email]);
+    if (!r.rowsAffected) throw httpError(409, u.password ? 'That email already has an account. Sign in instead.' : USE_GOOGLE);
     return startSession(u);
   });
 
@@ -97,8 +105,44 @@ function register({ route, db, q, httpError, rateLimit, sha256 }) {
     const email = readEmail(body.email);
     rateLimit(`topset-login:${email}`, 10, 15 * 60e3);
     const [u] = await q('SELECT * FROM topset_users WHERE email = ?', [email]);
+    if (u && !u.password) throw httpError(403, USE_GOOGLE);
     if (!(await matches(String(body.password ?? '').slice(0, 200), u?.password))) throw httpError(403, 'Wrong email or password.');
     return startSession(u);
+  });
+
+  // Google's `sub` is the account; the email only matters the first time. An address that already has a password account
+  // was never checked when it signed up, so a matching email alone must not open it, nor leave its password working.
+  route('POST', '/api/topset/google', async (req, _m, body) => {
+    rateLimit(`topset-auth:${ip(req)}`, 30, 15 * 60e3);
+    const g = await verifyGoogleIdToken(body.idToken);
+    const email = readEmail(g.email);
+    const find = async () => (await q('SELECT * FROM topset_users WHERE google_sub = ?', [g.sub]))[0];
+    let u = await find();
+    if (u) return startSession(u, true);
+
+    await q("INSERT INTO topset_users (email, password, google_sub, created_at) VALUES (?, '', ?, ?) ON CONFLICT DO NOTHING", [email, g.sub, Date.now()]);
+    u = await find();
+    if (u) return startSession(u, true);
+
+    [u] = await q('SELECT * FROM topset_users WHERE email = ?', [email]);
+    if (u.google_sub) throw httpError(409, 'That email is already used with a different Google account.');
+    const google = email.endsWith('@gmail.com') || !!g.hd; // only then does Google vouch for who has the address today
+    if (body.password) {
+      rateLimit(`topset-login:${email}`, 10, 15 * 60e3);
+      if (!(await matches(String(body.password).slice(0, 200), u.password))) throw httpError(403, 'Wrong password.');
+      await q('UPDATE topset_users SET google_sub = ? WHERE id = ? AND google_sub IS NULL', [g.sub, u.id]);
+    } else if (body.replace === true && google) {
+      await db.batch([
+        { sql: "UPDATE topset_users SET google_sub = ?, password = '' WHERE id = ? AND google_sub IS NULL", args: [g.sub, u.id] },
+        { sql: 'DELETE FROM topset_codes WHERE user_id = ?', args: [u.id] },
+        { sql: 'DELETE FROM topset_sessions WHERE user_id = ?', args: [u.id] },
+      ], 'write');
+    } else {
+      throw httpError(409, 'That email already has a Topset account with a password.', { link: true, canReplace: google });
+    }
+    u = await find();
+    if (!u) throw httpError(409, 'That email is already used with a different Google account.');
+    return startSession(u, true);
   });
 
   route('POST', '/api/topset/logout', async (req) => {
@@ -146,7 +190,9 @@ function register({ route, db, q, httpError, rateLimit, sha256 }) {
   route('POST', '/api/topset/delete', async (req, _m, body) => {
     const u = await requireUser(req);
     rateLimit(`topset-delete:${u.id}`, 10, 15 * 60e3);
-    if (!(await matches(String(body.password ?? '').slice(0, 200), u.password))) throw httpError(403, 'Wrong password.');
+    if (body.idToken) {
+      if ((await verifyGoogleIdToken(body.idToken)).sub !== u.google_sub) throw httpError(403, 'Choose the Google account you signed in with.');
+    } else if (!(await matches(String(body.password ?? '').slice(0, 200), u.password))) throw httpError(403, 'Wrong password.');
     await db.batch(['logs', 'codes', 'sessions'].map((t) => ({ sql: `DELETE FROM topset_${t} WHERE user_id = ?`, args: [u.id] }))
       .concat({ sql: 'DELETE FROM topset_users WHERE id = ?', args: [u.id] }), 'write');
     return { ok: true };
@@ -176,4 +222,4 @@ function register({ route, db, q, httpError, rateLimit, sha256 }) {
   }, MAX_DATA);
 }
 
-module.exports = { TABLES, register };
+module.exports = { TABLES, migrate, register };

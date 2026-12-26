@@ -64,6 +64,8 @@ Reviews server to `http://10.0.2.2:5191` and use "Test sign-in".
    - Credentials → OAuth client ID → **Web application** ("Shelf server"): copy the client ID.
    - Credentials → OAuth client ID → **Android**: package `com.personal.shelf`,
      SHA-1 `2C:21:CD:39:11:8A:0C:F7:38:40:40:D1:0D:E1:47:1F:B8:56:F3:07`.
+   - For each other app that signs in with Google, one more **Android** client. Topset: package `com.personal.topset`,
+     SHA-1 `76:51:4E:E0:5D:D5:C8:0D:53:AD:05:45:47:56:D2:DE:D8:0C:33:89`.
 3. **Render**: New → Blueprint → this repo. Fill `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
    `GOOGLE_CLIENT_IDS` (the Web client ID). `ADMIN_TOKEN` is generated: put it in `shelf/.env`.
 4. Set `REVIEWS_URL` and `GOOGLE_WEB_CLIENT_ID` in `android/app/build.gradle.kts`, then `node publish.mjs shelf`.
