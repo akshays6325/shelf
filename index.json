@@ -21,16 +21,16 @@
       "name": "CleanTube",
       "packageName": "com.personal.cleantube",
       "description": "Native YouTube client with no Shorts and no ads. Background play, picture-in-picture, SponsorBlock, downloads and captions.",
-      "versionCode": 25,
-      "versionName": "1.24",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/cleantube-v25/cleantube-1.24.apk",
-      "sha256": "9125503bf21255e4d7c3c5b617ce688d48432fd1425ed8e2d120743debee0b04",
-      "size": 12477373,
+      "versionCode": 26,
+      "versionName": "1.25",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/cleantube-v26/cleantube-1.25.apk",
+      "sha256": "41f8faf4405eff66709761f9603a10fd284439108808ccf833fbe90fc2f2becd",
+      "size": 12479937,
       "iconUrl": "icons/cleantube.png",
-      "changelog": "Hide channels or words from suggestions, a Not this channel button on autoplay, and a link to the privacy policy.",
-      "updatedAt": "2026-12-28T02:50:42.458Z",
+      "changelog": "Opens on Home. Video title in fullscreen. No red line on the video when the controls are hidden. Next and previous on the small notification. Music and Movies work again. The fullscreen button no longer jumps the video.",
+      "updatedAt": "2026-12-28T14:32:32.350Z",
       "certSha256": "311e183e8289236c8c0253b19838f4ecd11a8c5b5b76dc330d9b821d0c3cfde7",
-      "commit": "398d5ecc41d22694da5d2709bcb54c48cb6525e5"
+      "commit": "a56bb156b96ebf30697e80507491c0e6c91f864c"
     },
     {
       "id": "insta-no-reels",
@@ -97,5 +97,5 @@
       "commit": null
     }
   ],
-  "updated": "2026-12-28T02:50:42.458Z"
+  "updated": "2026-12-28T14:32:32.350Z"
 }
