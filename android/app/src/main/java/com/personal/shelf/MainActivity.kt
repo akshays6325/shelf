@@ -242,6 +242,13 @@ fun ShelfScreen() {
     if (showProfile) ProfileSheet(apps, onDismiss = { showProfile = false })
 }
 
+/** Google asks for this in every app that uses its sign-in. */
+@Composable
+fun PrivacyLink() {
+    val ctx = LocalContext.current
+    TextButton(onClick = { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://akshays6325.github.io/privacy.html"))) } }) { Text("Privacy policy") }
+}
+
 private fun openUnknownSources(ctx: Context) {
     ctx.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${ctx.packageName}")))
 }
@@ -395,6 +402,7 @@ private fun SettingsDialog(onDismiss: () -> Unit, onFeedChanged: () -> Unit) {
                 OutlinedTextField(value = reviews, onValueChange = { reviews = it }, label = { Text("Reviews server") },
                     singleLine = true, textStyle = MaterialTheme.typography.bodySmall)
                 TextButton(onClick = { feed = BuildConfig.FEED_URL; reviews = BuildConfig.REVIEWS_URL }) { Text("Reset to default") }
+                PrivacyLink()
                 Text("Shelf ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

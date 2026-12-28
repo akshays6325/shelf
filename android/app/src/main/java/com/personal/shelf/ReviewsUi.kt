@@ -344,6 +344,7 @@ fun ProfileSheet(apps: List<AppEntry>, onDismiss: () -> Unit) {
                 }
             }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            PrivacyLink()
         }
     }
 
