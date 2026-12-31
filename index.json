@@ -85,17 +85,17 @@
       "name": "Topset",
       "packageName": "com.personal.topset",
       "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, with an optional account to save your workouts.",
-      "versionCode": 8,
-      "versionName": "1.7",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v8/topset-1.7.apk",
-      "sha256": "c5940147c7dc731c48ac4d533f78120a7a9923061de3da108c5af111403efca7",
-      "size": 2625811,
+      "versionCode": 9,
+      "versionName": "1.8",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v9/topset-1.8.apk",
+      "sha256": "0dbf93eaf54878c68e9aaa1922affa118446e6933379197690c4c5a99a91ac91",
+      "size": 2758267,
       "iconUrl": "icons/topset.png",
-      "changelog": "Added a link to the privacy policy.",
-      "updatedAt": "2026-12-27T16:41:54.367Z",
+      "changelog": "A completely new look: each muscle group has its own full-screen colour, the bands on Today grow the longer a muscle has rested, and there's a ruler to drag the weight. New exercises now stay in the group you add them from.",
+      "updatedAt": "2026-12-31T14:27:44.295Z",
       "certSha256": "b2ac186147c6158d0aff79045eaff2162c6df082d46f7ea706976acb0c0d9876",
-      "commit": null
+      "commit": "292c4e1b7072c06183180c401a5a2b403cd06f5c"
     }
   ],
-  "updated": "2026-12-28T14:32:32.350Z"
+  "updated": "2026-12-31T14:27:44.295Z"
 }
