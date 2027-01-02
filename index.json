@@ -85,17 +85,17 @@
       "name": "Topset",
       "packageName": "com.personal.topset",
       "description": "Simple workout log. Pounds and reps per set, your own workout groups, and a progress graph for each exercise. Works offline, with an optional account to save your workouts.",
-      "versionCode": 11,
-      "versionName": "1.10",
-      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v11/topset-1.10.apk",
-      "sha256": "e3c6f969bdcbbc87f9713efab090e40d35410b3c932d32017c311b0413dadabc",
-      "size": 2791035,
+      "versionCode": 12,
+      "versionName": "1.11",
+      "apkUrl": "https://github.com/akshays6325/shelf/releases/download/topset-v12/topset-1.11.apk",
+      "sha256": "d4672c89c0c92d40c658dfbd1290965f85f391e2c13387a52c661f63370dea4f",
+      "size": 2774651,
       "iconUrl": "icons/topset.png",
-      "changelog": "Fixed: tapping Back twice quickly could leave a blank screen.",
-      "updatedAt": "2027-01-02T03:03:42.429Z",
+      "changelog": "Scroll Today without opening a body part by accident, tabs grow smoothly into their page, and clear headings between exercises",
+      "updatedAt": "2027-01-02T19:51:56.445Z",
       "certSha256": "b2ac186147c6158d0aff79045eaff2162c6df082d46f7ea706976acb0c0d9876",
-      "commit": "d7b828b91b524a0777cfcd9c47ef308d197047a0"
+      "commit": "c4432721177ba6b2724955201d2a2a8af4e05f94"
     }
   ],
-  "updated": "2027-01-02T03:03:42.429Z"
+  "updated": "2027-01-02T19:51:56.445Z"
 }
